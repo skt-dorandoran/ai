@@ -1,0 +1,15 @@
+# 사용법: docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+# NVIDIA 드라이버와 NVIDIA Container Toolkit이 필요하다
+services:
+  whisperx:
+    build:
+      args:
+        REQUIREMENTS: requirements-gpu.txt
+    image: dorandoran-whisperx:gpu
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
