@@ -55,7 +55,7 @@ docker compose logs -f
 
 `[startup] 모델 로딩 완료`가 출력되면 `http://localhost:8000`으로 요청할 수 있습니다. 처음 실행할 때 모델(`large-v2`는 약 3GB)을 내려받아 `models` 볼륨에 보관합니다. 종료는 `docker compose down`입니다.
 
-CPU에서 `large-v2`는 매우 느리고 메모리를 많이 사용합니다. 앱은 응답을 6초까지만 기다리므로 CPU로 확인할 때는 `.env`에서 `MODEL_SIZE=small` 이하를 권장합니다.
+CPU에서 `large-v2`는 매우 느리고 메모리를 많이 사용하므로, CPU로 동작을 확인할 때는 `.env`에서 `MODEL_SIZE`를 `tiny`나 `base`로 낮추세요. 앱은 응답을 6초까지만 기다리는데, 2코어 CPU에서는 `tiny`로 4초 분량의 음성을 변환하는 데에도 4~7초가 걸렸습니다. 앱과 연동할 때는 GPU를 권장합니다.
 
 NVIDIA GPU를 사용하려면 드라이버와 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)을 설치한 뒤 GPU 설정을 함께 지정합니다. (x86_64 전용)
 
