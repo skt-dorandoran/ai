@@ -17,6 +17,10 @@ from dotenv import load_dotenv
 # torch, whisperx가 환경변수를 읽기 전에 .env를 먼저 불러온다
 load_dotenv()
 
+# 통화 음성을 다루므로 라이브러리의 사용 통계 외부 전송을 끈다
+os.environ["PYANNOTE_METRICS_ENABLED"] = "0"
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+
 import numpy as np
 import torch
 import whisperx
@@ -124,7 +128,11 @@ def transcribe(
         result = model.transcribe(audio, language=language, task="transcribe")
         elapsed = round(time.perf_counter() - start_time, 3)
 
-    segments = result.get("segments", [])
+    # 라이브러리 버전에 따라 늘어나는 필드는 빼고 기존 응답 형식을 유지한다
+    segments = [
+        {"start": seg["start"], "end": seg["end"], "text": seg["text"]}
+        for seg in result.get("segments", [])
+    ]
     full_text = " ".join(seg["text"].strip() for seg in segments)
 
     return JSONResponse({
