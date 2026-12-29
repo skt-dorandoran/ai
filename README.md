@@ -178,8 +178,6 @@ python -m pytest tests
 
 ## 역할 분담
 
-Git 이력으로 확인되는 내용입니다.
-
 | 이름 | 내용 |
 |---|---|
 | 윤수용 ([Richardyun01](https://github.com/Richardyun01)) | WhisperX 서버 초기 구현, 설치 및 실행 문서 작성 |
