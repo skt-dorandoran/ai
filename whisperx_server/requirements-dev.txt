@@ -1,0 +1,3 @@
+# 테스트 실행용. requirements.txt를 설치한 뒤 추가로 설치한다.
+pytest==9.2.0
+httpx==0.29.0
