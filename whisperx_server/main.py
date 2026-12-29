@@ -10,6 +10,11 @@ _winget_links = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Microsoft", "W
 if os.path.isdir(_winget_links):
     os.environ["PATH"] = _winget_links + os.pathsep + os.environ.get("PATH", "")
 
+from dotenv import load_dotenv
+
+# torch, whisperx가 환경변수를 읽기 전에 .env를 먼저 불러온다
+load_dotenv()
+
 import torch
 import whisperx
 from fastapi import FastAPI, File, UploadFile, HTTPException
@@ -17,8 +22,10 @@ from fastapi.responses import JSONResponse
 import uvicorn
 
 # ── 설정 ─────────────────────────────────────────────────────────────────────
-MODEL_SIZE   = os.getenv("MODEL_SIZE", "large-v2")
-LANGUAGE     = os.getenv("LANGUAGE", "ko")
+# .env에 값이 비어 있는 항목은 기본값을 사용한다
+MODEL_SIZE   = os.getenv("MODEL_SIZE") or "large-v2"
+LANGUAGE     = os.getenv("LANGUAGE") or "ko"
+PORT         = int(os.getenv("PORT") or 8000)
 DEVICE       = "cuda" if torch.cuda.is_available() else "cpu"
 COMPUTE_TYPE = "float16" if DEVICE == "cuda" else "int8"
 KST          = ZoneInfo("Asia/Seoul")
@@ -103,4 +110,4 @@ async def health():
 
 # ── 실행 ─────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=False)
+    uvicorn.run("main:app", host="0.0.0.0", port=PORT, reload=False)
