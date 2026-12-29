@@ -19,6 +19,7 @@ import torch
 import whisperx
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.responses import JSONResponse
+from whisperx.utils import LANGUAGES
 import uvicorn
 
 # ── 설정 ─────────────────────────────────────────────────────────────────────
@@ -29,6 +30,9 @@ PORT         = int(os.getenv("PORT") or 8000)
 DEVICE       = "cuda" if torch.cuda.is_available() else "cpu"
 COMPUTE_TYPE = "float16" if DEVICE == "cuda" else "int8"
 KST          = ZoneInfo("Asia/Seoul")
+
+if LANGUAGE not in LANGUAGES:
+    raise ValueError(f"지원하지 않는 LANGUAGE 값입니다: {LANGUAGE}")
 
 # ── 앱 ───────────────────────────────────────────────────────────────────────
 model = None
@@ -69,6 +73,10 @@ async def transcribe(
     if not file.filename.lower().endswith(".wav"):
         raise HTTPException(status_code=400, detail="WAV 파일만 지원합니다.")
 
+    language = language or LANGUAGE
+    if language not in LANGUAGES:
+        raise HTTPException(status_code=400, detail="지원하지 않는 언어 코드입니다.")
+
     start_time = time.perf_counter()
 
     # 임시 파일에 저장
@@ -79,7 +87,8 @@ async def transcribe(
 
     try:
         audio = whisperx.load_audio(tmp_path)
-        result = model.transcribe(audio, language=language)
+        # task를 생략하면 기본 언어와 다른 language를 받을 때 whisperx가 ValueError를 낸다
+        result = model.transcribe(audio, language=language, task="transcribe")
     finally:
         os.unlink(tmp_path)
 
