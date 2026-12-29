@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.13-slim
 
 # CPU: requirements.txt / GPU: requirements-gpu.txt
 ARG REQUIREMENTS=requirements.txt
@@ -16,7 +16,8 @@ RUN apt-get update \
 WORKDIR /app
 
 COPY requirements*.txt ./
-RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu -r ${REQUIREMENTS}
+# 전체 의존성이 버전까지 고정되어 있으므로 --no-deps로 목록에 있는 것만 설치한다
+RUN pip install --no-cache-dir --no-deps -r ${REQUIREMENTS}
 
 RUN useradd --create-home --uid 10001 app \
     && mkdir -p /models \
