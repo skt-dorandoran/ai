@@ -16,6 +16,8 @@
 2. 앱이 받은 `text`를 백엔드의 `/api/v1/ai/correct-speech`로 보내 문장을 보정합니다.
 3. 이 서버의 응답이 없거나 비어 있으면 앱은 기존 실시간 자막 텍스트로 보정을 요청합니다.
 
+[기능 시연 영상의 AI 보정 장면](https://www.youtube.com/watch?v=IDYq5XzOaw8&t=144s)(2026년 2월 버전)에서 "음성 분석 중..."이 표시되는 동안이 이 과정에 해당합니다.
+
 백엔드는 이 서버를 호출하지 않습니다. 앱에서 사용하는 주소는 frontend의 `NetworkUrlUtil.kt`에 있는 `WHISPER_X_HTTP_BASE_URL`입니다.
 
 ## 기능
