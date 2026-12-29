@@ -72,7 +72,7 @@ app = FastAPI(title="WhisperX STT Server", version="1.0.0", lifespan=lifespan)
 
 
 def decode_wav(content: bytes) -> np.ndarray:
-    """WAV 데이터를 디스크에 저장하지 않고 16kHz 모노 float32 파형으로 변환합니다."""
+    """WAV 데이터를 별도 임시 파일 없이 16kHz 모노 float32 파형으로 변환합니다."""
     if content[:4] not in (b"RIFF", b"RF64") or content[8:12] != b"WAVE":
         raise HTTPException(status_code=400, detail="WAV 파일만 지원합니다.")
 
