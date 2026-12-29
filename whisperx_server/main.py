@@ -3,8 +3,10 @@ import shutil
 import subprocess
 import threading
 import time
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import datetime
+from typing import Annotated, Any
 from zoneinfo import ZoneInfo
 
 # winget으로 설치된 ffmpeg PATH 자동 등록 (Windows)
@@ -47,13 +49,13 @@ if LANGUAGE not in LANGUAGES:
     raise ValueError(f"지원하지 않는 LANGUAGE 값입니다: {LANGUAGE}")
 
 # ── 앱 ───────────────────────────────────────────────────────────────────────
-model = None
+model: Any = None
 # whisperx 파이프라인은 내부 상태를 바꾸므로 한 번에 한 요청만 처리한다
 model_lock = threading.Lock()
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     global model
     if shutil.which("ffmpeg") is None:
         raise RuntimeError("ffmpeg를 찾을 수 없습니다. 설치 후 다시 실행해 주세요.")
@@ -102,9 +104,9 @@ def decode_wav(content: bytes) -> np.ndarray:
 # ── 엔드포인트 ────────────────────────────────────────────────────────────────
 @app.post("/transcribe", max_body_size=MAX_UPLOAD_MB * 1024 * 1024)
 def transcribe(
-    file: UploadFile = File(..., description="변환할 WAV 파일"),
+    file: Annotated[UploadFile, File(description="변환할 WAV 파일")],
     language: str = LANGUAGE,
-):
+) -> JSONResponse:
     """
     WAV 파일을 받아 텍스트로 변환합니다.
 
@@ -147,7 +149,7 @@ def transcribe(
 
 
 @app.get("/health")
-async def health():
+async def health() -> dict[str, str | bool]:
     return {
         "status":  "ok",
         "model":   MODEL_SIZE,
