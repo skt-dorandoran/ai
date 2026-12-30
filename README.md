@@ -18,7 +18,7 @@
 
 [기능 시연 영상의 AI 보정 장면](https://www.youtube.com/watch?v=IDYq5XzOaw8&t=144s)에서 "음성 분석 중..."이 나올 때 이 과정이 진행됩니다.
 
-백엔드는 이 서버를 호출하지 않고 앱이 직접 호출합니다. 앱에서 쓰는 주소는 frontend의 `NetworkUrlUtil.kt`에 있는 `WHISPER_X_HTTP_BASE_URL`입니다.
+백엔드는 이 서버를 호출하지 않고 앱이 직접 호출합니다. 주소는 frontend의 `.env`에 `WHISPER_X_BASE_URL`로 지정하면 됩니다.
 
 ## 기능
 
