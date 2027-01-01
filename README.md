@@ -16,16 +16,6 @@
 
 통화 중 AI 보정은 녹음한 말을 글로 바꾼 뒤 backend에서 문장을 다듬습니다. [기능 시연 영상의 AI 보정 장면](https://www.youtube.com/watch?v=IDYq5XzOaw8&t=144s)에서 "음성 분석 중..."이 나오는 부분이 글로 바꾸는 단계입니다.
 
-### WhisperX 서버에서 바꾼 이유
-
-이 저장소에는 원래 WhisperX로 WAV 파일을 받아쓰는 서버가 있었습니다.
-
-- WhisperX는 Whisper로 받아쓰는 도구입니다. 구음장애 발음을 가르치려면 그 안의 Whisper 모델을 학습해야 합니다.
-- 2코어 CPU에서는 가장 작은 `tiny`로도 4초짜리 음성에 4~7초가 걸렸습니다. 앱은 응답을 6초까지만 기다립니다.
-- 앱에 [휴대폰 안에서 받아쓰는 기능](https://github.com/skt-dorandoran/frontend/pull/73)이 들어가서, 서버 없이 쓸 수 있는 작은 모델이 필요해졌습니다.
-
-예전 서버 코드와 문서는 [커밋 `f073bb5`](https://github.com/skt-dorandoran/ai/tree/f073bb5)에서 볼 수 있습니다.
-
 ## 결과 요약
 
 시험: 학습에 없는 화자 16명이 학습에 없는 문장을 읽은 455조각
@@ -158,8 +148,8 @@ python -m unittest discover tests
 
 | 이름 | 내용 |
 |---|---|
-| 윤수용 ([Richardyun01](https://github.com/Richardyun01)) | WhisperX 서버 초기 구현, 설치 및 실행 문서 작성 |
-| 한재용 ([rigizer](https://github.com/rigizer)) | 저장소 생성, PR 병합, WhisperX 서버의 Docker 구성, 라이브러리 갱신, 보안 및 오류 수정, 문서 정비, Whisper 파인튜닝 |
+| 윤수용 ([Richardyun01](https://github.com/Richardyun01)) | 초기 음성 인식 서버 구현, 설치 및 실행 문서 작성 |
+| 한재용 ([rigizer](https://github.com/rigizer)) | 저장소 생성, PR 병합, 초기 서버의 Docker 구성, 라이브러리 갱신, 보안 및 오류 수정, 문서 정비, Whisper 파인튜닝 |
 
 ## 라이선스
 
