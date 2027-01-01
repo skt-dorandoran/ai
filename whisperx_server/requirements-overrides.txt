@@ -1,2 +1,0 @@
-# torchcodec 0.7은 Linux aarch64용 배포본이 없다. 이 서버는 음성을 메모리로 넘기므로 없어도 동작한다.
-torchcodec>=0.7.0,<0.8.0; platform_machine != 'aarch64'

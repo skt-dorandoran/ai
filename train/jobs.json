@@ -1,0 +1,6 @@
+[
+ {"name": "frozen900", "cmd": ["python", "train/train.py", "--run", "frozen", "--arm", "frozen", "--micro", "1", "--trim", "--max-steps", "900"]},
+ {"name": "slow900", "cmd": ["python", "train/train.py", "--run", "slow", "--arm", "slow", "--micro", "1", "--trim", "--max-steps", "900"]},
+ {"name": "choose", "cmd": ["python", "train/train.py", "--choose", "frozen", "slow"]},
+ {"name": "final", "cmd": ["python", "train/train.py", "--run", "@chosen", "--arm", "@chosen", "--micro", "1", "--trim"]}
+]
