@@ -11,7 +11,7 @@
 | 저장소 | 역할 |
 |---|---|
 | [frontend](https://github.com/skt-dorandoran/frontend) | T.mate Android 앱 |
-| [backend](https://github.com/skt-dorandoran/backend) | 실시간 STT, 음성 클론/TTS, 추천 답변과 발화 보정 API |
+| [backend](https://github.com/skt-dorandoran/backend) | 추천 답변과 발화 보정 API |
 | ai (현재 저장소) | 청각장애로 불분명해진 발음을 알아듣기 위한 음성 인식 모델의 학습과 평가 (발화 보정에 사용) |
 
 통화 중 AI 보정은 녹음한 말을 글로 바꾼 뒤 backend에서 문장을 다듬습니다. [기능 시연 영상의 AI 보정 장면](https://www.youtube.com/watch?v=IDYq5XzOaw8&t=144s)에서 "음성 분석 중..."이 나오는 부분이 글로 바꾸는 단계입니다.
