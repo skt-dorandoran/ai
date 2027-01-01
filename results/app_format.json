@@ -1,0 +1,13 @@
+{
+ "unit": "%",
+ "model": "results/final_test.json과 같은 모델을 ONNX로 바꾸고 int8로 줄인 것",
+ "runtime": "sherpa-onnx 1.12.24, 빔 없음, 맥 CPU",
+ "size_mb": 297.4,
+ "release": "https://github.com/skt-dorandoran/frontend/releases/tag/model-dysarthria-whisper-small-v1",
+ "dev": {"pieces": 471, "speakers": 55, "before": {"cer": 14.06, "wer": 31.84}, "app": {"cer": 14.48, "wer": 32.07}, "limit_cer": 14.56},
+ "unseen_sentences": {
+  "pieces": 455, "speakers": 16,
+  "original": {"cer": 14.05, "wer": 32.53}, "before": {"cer": 11.05, "wer": 26.52}, "app": {"cer": 11.9, "wer": 27.19},
+  "app_grade_cer": {"1": 7.13, "2": 15.16, "3": 17.26}
+ }
+}
