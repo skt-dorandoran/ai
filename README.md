@@ -4,7 +4,7 @@
 
 처음 보는 사람이 처음 보는 문장을 읽은 455조각에서 글자 오류율(CER)이 **12.49%에서 10.30%로** 내려갔습니다(둘 다 빔 5). 차이는 -2.19%p이고 95% 구간은 -3.60 ~ -1.05%p입니다.
 
-앱용으로 바꾼 모델은 [frontend 릴리스](https://github.com/skt-dorandoran/frontend/releases/tag/model-dysarthria-whisper-small-v1)에서 받을 수 있습니다. 음성과 전사문은 공개하지 않습니다.
+학습한 모델(변환 전 가중치)은 [이 저장소의 릴리스](https://github.com/skt-dorandoran/ai/releases/tag/model-hearing-loss-whisper-small-v1)에서, 앱용으로 바꾼 모델은 [frontend 릴리스](https://github.com/skt-dorandoran/frontend/releases/tag/model-dysarthria-whisper-small-v1)에서 받을 수 있습니다. 음성과 전사문은 공개하지 않습니다.
 
 ## 전체 구성에서의 역할
 
