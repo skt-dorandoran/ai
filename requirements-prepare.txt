@@ -1,0 +1,5 @@
+# 데이터 준비에만 더 필요한 것. 쓴 버전 기록이 없어 고정하지 않았다
+-r requirements.txt
+librosa
+numba
+pyarrow
