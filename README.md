@@ -4,7 +4,7 @@
 
 처음 보는 사람이 처음 보는 문장을 읽은 455조각에서 글자 오류율(CER)이 **12.49%에서 10.30%로** 내려갔습니다(둘 다 빔 5). 차이는 -2.19%p이고 95% 구간은 -3.60 ~ -1.05%p입니다.
 
-음성, 전사문, 모델 가중치는 이 저장소에 없습니다.
+앱용으로 바꾼 모델은 [frontend 릴리스](https://github.com/skt-dorandoran/frontend/releases/tag/model-dysarthria-whisper-small-v1)에서 받을 수 있습니다. 음성과 전사문은 공개하지 않습니다.
 
 ## 전체 구성에서의 역할
 
@@ -34,6 +34,7 @@
 
 - 디코더를 얼리고 인코더만 2,400스텝 학습한 뒤, 인코더를 학습한 것 0.875와 원래 것 0.125로 섞었습니다.
 - 학습, 섞는 비율 고르기, 위의 시험은 MacBook(M2, 16GB)에서 했습니다.
+- 휴대폰용으로 줄인 모델(int8, 약 297MB, 빔 없음)은 처음 보는 문장에서 11.90%입니다. 줄이기 전보다 0.85%p 나쁩니다.
 - 자세한 수치는 [결과](docs/results.md)와 [`results/`](results)에 있습니다.
 
 ## 학습 데이터
@@ -173,7 +174,14 @@ python mobile/bytetokens.py work/mobile
 python mobile/eval.py --run <run.c를 빌드한 파일> --models work/mobile --enc encoder.int8pc --dec decoder.int8allpc --pack dev --part dev
 ```
 
-이 버전은 빔 서치를 지원하지 않아 앱에서는 빔 없는 수치를 기대해야 합니다. 앱 형식으로 바꾼 뒤의 정확도는 여기에 싣지 않았습니다.
+이렇게 바꾼 모델은 [frontend 릴리스](https://github.com/skt-dorandoran/frontend/releases/tag/model-dysarthria-whisper-small-v1)에 있고, [앱을 빌드하면 함께 들어갑니다](https://github.com/skt-dorandoran/frontend/pull/81). 이 버전의 sherpa-onnx는 빔 서치를 지원하지 않아 빔 없이 씁니다.
+
+| CER, 빔 없음 | 원래 `whisper-small` | 변환 전 | 앱 형식(int8) |
+|---|---|---|---|
+| dev 471조각 | 19.44% | 14.06% | 14.48% |
+| 처음 보는 문장 455조각 | 14.05% | 11.05% | **11.90%** |
+
+dev에서 0.5%p 넘게 나빠지지 않아야(14.56% 이하) 쓰기로 미리 정했고, 그 안에 들었습니다.
 
 ### 테스트
 
@@ -194,6 +202,7 @@ python -m unittest discover tests
 - 처음 보는 문장은 사실상 대본 하나이고, 정답과 잘 맞는 조각만 골라 실제 통화보다 쉽습니다.
 - 시험용 455조각은 앞선 모델을 비교할 때도 썼고, 섞는 비율의 후보도 그 결과를 보고 정했습니다.
 - 난수를 바꾼 반복 학습과 구음장애 음성만 쓴 비교 학습은 하지 않았습니다.
+- 앱 형식으로 바꾸면서 0.85%p 나빠졌고 원인은 아직 모릅니다. 실제 휴대폰에서는 확인하지 않았습니다.
 - 의료용이 아닙니다. 진단이나 치료 판단에 쓰지 마세요.
 
 나머지는 [결론과 한계](docs/conclusion.md)에 있습니다.
