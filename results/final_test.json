@@ -1,93 +1,649 @@
 {
- "status": "진행 중. 신뢰구간과 나머지 시험은 아직 없다",
- "test": "처음 보는 문장 455조각, 화자 16명. 등급 3은 41조각, 3명",
  "unit": "%",
- "unseen": {
-  "original_greedy": {
+ "model": "frozen 2,400스텝, 인코더 0.875 / 디코더 0.125로 섞음",
+ "interval": "화자 단위 부트스트랩 95%, 5,000회. 차이는 파인튜닝한 모델 - 원래 모델",
+ "tests": {
+  "unseen_sentences": {
+   "description": "처음 보는 사람이 처음 보는 문장을 읽은 것(주 비교)",
    "pieces": 455,
-   "cer": 14.05,
-   "wer": 32.53,
-   "grades": {
-    "1": {
+   "speakers": 16,
+   "beam5": {
+    "all": {
+     "original": {
+      "cer": 12.49,
+      "wer": 30.1
+     },
+     "finetuned": {
+      "cer": 10.3,
+      "wer": 25.37
+     },
+     "change": {
+      "cer": -2.19,
+      "cer_95": [
+       -3.6,
+       -1.05
+      ],
+      "wer": -4.73,
+      "wer_95": [
+       -6.5,
+       -3.26
+      ]
+     }
+    },
+    "grade_1": {
      "pieces": 219,
-     "cer": 7.95,
-     "wer": 23.97
+     "speakers": 6,
+     "original": {
+      "cer": 7.18,
+      "wer": 22.81
+     },
+     "finetuned": {
+      "cer": 6.25,
+      "wer": 19.28
+     },
+     "change": {
+      "cer": -0.93,
+      "cer_95": [
+       -1.73,
+       -0.26
+      ],
+      "wer": -3.53,
+      "wer_95": [
+       -5.03,
+       -1.88
+      ]
+     }
     },
-    "2": {
+    "grade_2": {
      "pieces": 195,
-     "cer": 17.89,
-     "wer": 38.38
+     "speakers": 7,
+     "original": {
+      "cer": 16.33,
+      "wer": 35.9
+     },
+     "finetuned": {
+      "cer": 12.78,
+      "wer": 29.88
+     },
+     "change": {
+      "cer": -3.55,
+      "cer_95": [
+       -5.88,
+       -1.95
+      ],
+      "wer": -6.02,
+      "wer_95": [
+       -9.19,
+       -3.81
+      ]
+     }
     },
-    "3": {
+    "grade_3": {
      "pieces": 41,
-     "cer": 22.28,
-     "wer": 42.0
+     "speakers": 3,
+     "original": {
+      "cer": 17.55,
+      "wer": 34.63
+     },
+     "finetuned": {
+      "cer": 16.06,
+      "wer": 30.6
+     },
+     "change": {
+      "cer": -1.49,
+      "cer_95": [
+       -34.48,
+       4.89
+      ],
+      "wer": -4.03,
+      "wer_95": [
+       -26.32,
+       0.0
+      ]
+     }
+    }
+   },
+   "greedy": {
+    "all": {
+     "original": {
+      "cer": 14.05,
+      "wer": 32.53
+     },
+     "finetuned": {
+      "cer": 11.05,
+      "wer": 26.52
+     },
+     "change": {
+      "cer": -3.01,
+      "cer_95": [
+       -4.73,
+       -1.71
+      ],
+      "wer": -6.01,
+      "wer_95": [
+       -8.44,
+       -4.26
+      ]
+     }
+    },
+    "grade_1": {
+     "pieces": 219,
+     "speakers": 6,
+     "original": {
+      "cer": 7.95,
+      "wer": 23.97
+     },
+     "finetuned": {
+      "cer": 6.64,
+      "wer": 20.21
+     },
+     "change": {
+      "cer": -1.31,
+      "cer_95": [
+       -2.07,
+       -0.63
+      ],
+      "wer": -3.77,
+      "wer_95": [
+       -4.67,
+       -2.82
+      ]
+     }
+    },
+    "grade_2": {
+     "pieces": 195,
+     "speakers": 7,
+     "original": {
+      "cer": 17.89,
+      "wer": 38.38
+     },
+     "finetuned": {
+      "cer": 14.06,
+      "wer": 31.42
+     },
+     "change": {
+      "cer": -3.84,
+      "cer_95": [
+       -5.67,
+       -2.22
+      ],
+      "wer": -6.96,
+      "wer_95": [
+       -9.12,
+       -5.05
+      ]
+     }
+    },
+    "grade_3": {
+     "pieces": 41,
+     "speakers": 3,
+     "original": {
+      "cer": 22.28,
+      "wer": 42.0
+     },
+     "finetuned": {
+      "cer": 15.96,
+      "wer": 31.02
+     },
+     "change": {
+      "cer": -6.32,
+      "cer_95": [
+       -167.24,
+       1.99
+      ],
+      "wer": -10.99,
+      "wer_95": [
+       -273.68,
+       0.0
+      ]
+     }
     }
    }
   },
-  "original_beam5": {
-   "pieces": 455,
-   "cer": 12.49,
-   "wer": 30.1,
-   "grades": {
-    "1": {
-     "pieces": 219,
-     "cer": 7.18,
-     "wer": 22.81
+  "held_out_script_02_04": {
+   "description": "학습에서 뺀 대본 02-04를 처음 보는 사람이 읽은 것",
+   "pieces": 301,
+   "speakers": 14,
+   "beam5": {
+    "all": {
+     "original": {
+      "cer": 22.48,
+      "wer": 46.33
+     },
+     "finetuned": {
+      "cer": 16.38,
+      "wer": 40.49
+     },
+     "change": {
+      "cer": -6.11,
+      "cer_95": [
+       -12.44,
+       -2.31
+      ],
+      "wer": -5.84,
+      "wer_95": [
+       -11.0,
+       -2.47
+      ]
+     }
     },
-    "2": {
-     "pieces": 195,
-     "cer": 16.33,
-     "wer": 35.9
+    "grade_1": {
+     "pieces": 125,
+     "speakers": 5,
+     "original": {
+      "cer": 15.34,
+      "wer": 37.85
+     },
+     "finetuned": {
+      "cer": 10.96,
+      "wer": 33.62
+     },
+     "change": {
+      "cer": -4.38,
+      "cer_95": [
+       -11.04,
+       -0.28
+      ],
+      "wer": -4.23,
+      "wer_95": [
+       -11.47,
+       0.39
+      ]
+     }
     },
-    "3": {
-     "pieces": 41,
-     "cer": 17.55,
-     "wer": 34.63
+    "grade_2": {
+     "pieces": 149,
+     "speakers": 7,
+     "original": {
+      "cer": 22.66,
+      "wer": 48.48
+     },
+     "finetuned": {
+      "cer": 19.19,
+      "wer": 44.57
+     },
+     "change": {
+      "cer": -3.47,
+      "cer_95": [
+       -5.83,
+       -1.68
+      ],
+      "wer": -3.91,
+      "wer_95": [
+       -5.88,
+       -2.24
+      ]
+     }
+    },
+    "grade_3": {
+     "pieces": 27,
+     "speakers": 2,
+     "original": {
+      "cer": 48.35,
+      "wer": 68.09
+     },
+     "finetuned": {
+      "cer": 23.72,
+      "wer": 47.42
+     },
+     "change": {
+      "cer": -24.63,
+      "cer_95": [
+       -99.32,
+       -4.69
+      ],
+      "wer": -20.67,
+      "wer_95": [
+       -76.77,
+       -5.61
+      ]
+     }
+    }
+   },
+   "greedy": {
+    "all": {
+     "original": {
+      "cer": 24.89,
+      "wer": 49.0
+     },
+     "finetuned": {
+      "cer": 17.76,
+      "wer": 42.35
+     },
+     "change": {
+      "cer": -7.12,
+      "cer_95": [
+       -15.92,
+       -2.33
+      ],
+      "wer": -6.64,
+      "wer_95": [
+       -14.87,
+       -1.84
+      ]
+     }
+    },
+    "grade_1": {
+     "pieces": 125,
+     "speakers": 5,
+     "original": {
+      "cer": 16.59,
+      "wer": 39.77
+     },
+     "finetuned": {
+      "cer": 12.07,
+      "wer": 35.0
+     },
+     "change": {
+      "cer": -4.52,
+      "cer_95": [
+       -11.42,
+       -0.26
+      ],
+      "wer": -4.77,
+      "wer_95": [
+       -13.18,
+       0.0
+      ]
+     }
+    },
+    "grade_2": {
+     "pieces": 149,
+     "speakers": 7,
+     "original": {
+      "cer": 24.12,
+      "wer": 49.98
+     },
+     "finetuned": {
+      "cer": 20.62,
+      "wer": 47.0
+     },
+     "change": {
+      "cer": -3.5,
+      "cer_95": [
+       -5.69,
+       -1.99
+      ],
+      "wer": -2.97,
+      "wer_95": [
+       -5.35,
+       -0.92
+      ]
+     }
+    },
+    "grade_3": {
+     "pieces": 27,
+     "speakers": 2,
+     "original": {
+      "cer": 59.45,
+      "wer": 78.97
+     },
+     "finetuned": {
+      "cer": 25.95,
+      "wer": 48.5
+     },
+     "change": {
+      "cer": -33.5,
+      "cer_95": [
+       -142.18,
+       -4.38
+      ],
+      "wer": -30.47,
+      "wer_95": [
+       -127.27,
+       -4.36
+      ]
+     }
     }
    }
   },
-  "finetuned_greedy": {
-   "pieces": 455,
-   "cer": 11.05,
-   "wer": 26.52,
-   "grades": {
-    "1": {
-     "pieces": 219,
-     "cer": 6.64,
-     "wer": 20.21
+  "seen_sentences": {
+   "description": "학습에 나온 문장을 처음 보는 사람이 읽은 것",
+   "pieces": 379,
+   "speakers": 17,
+   "beam5": {
+    "all": {
+     "original": {
+      "cer": 20.49,
+      "wer": 41.77
+     },
+     "finetuned": {
+      "cer": 11.92,
+      "wer": 24.83
+     },
+     "change": {
+      "cer": -8.57,
+      "cer_95": [
+       -16.97,
+       -3.62
+      ],
+      "wer": -16.94,
+      "wer_95": [
+       -25.41,
+       -10.65
+      ]
+     }
     },
-    "2": {
-     "pieces": 195,
-     "cer": 14.06,
-     "wer": 31.42
+    "grade_1": {
+     "pieces": 143,
+     "speakers": 6,
+     "original": {
+      "cer": 7.51,
+      "wer": 28.34
+     },
+     "finetuned": {
+      "cer": 4.47,
+      "wer": 14.23
+     },
+     "change": {
+      "cer": -3.04,
+      "cer_95": [
+       -5.0,
+       -1.39
+      ],
+      "wer": -14.12,
+      "wer_95": [
+       -21.07,
+       -7.02
+      ]
+     }
     },
-    "3": {
-     "pieces": 41,
-     "cer": 15.96,
-     "wer": 31.02
+    "grade_2": {
+     "pieces": 190,
+     "speakers": 9,
+     "original": {
+      "cer": 22.02,
+      "wer": 45.29
+     },
+     "finetuned": {
+      "cer": 14.14,
+      "wer": 29.71
+     },
+     "change": {
+      "cer": -7.88,
+      "cer_95": [
+       -14.1,
+       -4.04
+      ],
+      "wer": -15.58,
+      "wer_95": [
+       -22.7,
+       -9.12
+      ]
+     }
+    },
+    "grade_3": {
+     "pieces": 46,
+     "speakers": 2,
+     "original": {
+      "cer": 57.34,
+      "wer": 71.83
+     },
+     "finetuned": {
+      "cer": 25.81,
+      "wer": 36.87
+     },
+     "change": {
+      "cer": -31.53,
+      "cer_95": [
+       -123.85,
+       -1.1
+      ],
+      "wer": -34.96,
+      "wer_95": [
+       -120.81,
+       -4.93
+      ]
+     }
+    }
+   },
+   "greedy": {
+    "all": {
+     "original": {
+      "cer": 20.84,
+      "wer": 42.93
+     },
+     "finetuned": {
+      "cer": 13.45,
+      "wer": 27.07
+     },
+     "change": {
+      "cer": -7.39,
+      "cer_95": [
+       -12.12,
+       -4.16
+      ],
+      "wer": -15.86,
+      "wer_95": [
+       -21.17,
+       -11.09
+      ]
+     }
+    },
+    "grade_1": {
+     "pieces": 143,
+     "speakers": 6,
+     "original": {
+      "cer": 9.58,
+      "wer": 30.69
+     },
+     "finetuned": {
+      "cer": 5.86,
+      "wer": 16.24
+     },
+     "change": {
+      "cer": -3.71,
+      "cer_95": [
+       -5.55,
+       -1.82
+      ],
+      "wer": -14.45,
+      "wer_95": [
+       -21.55,
+       -7.53
+      ]
+     }
+    },
+    "grade_2": {
+     "pieces": 190,
+     "speakers": 9,
+     "original": {
+      "cer": 24.68,
+      "wer": 49.03
+     },
+     "finetuned": {
+      "cer": 16.51,
+      "wer": 32.32
+     },
+     "change": {
+      "cer": -8.17,
+      "cer_95": [
+       -13.02,
+       -4.5
+      ],
+      "wer": -16.71,
+      "wer_95": [
+       -24.03,
+       -10.09
+      ]
+     }
+    },
+    "grade_3": {
+     "pieces": 46,
+     "speakers": 2,
+     "original": {
+      "cer": 39.29,
+      "wer": 54.26
+     },
+     "finetuned": {
+      "cer": 23.33,
+      "wer": 37.91
+     },
+     "change": {
+      "cer": -15.96,
+      "cer_95": [
+       -62.56,
+       -0.59
+      ],
+      "wer": -16.35,
+      "wer_95": [
+       -46.98,
+       -5.63
+      ]
+     }
     }
    }
   },
-  "finetuned_beam5": {
-   "pieces": 455,
-   "cer": 10.3,
-   "wer": 25.37,
-   "grades": {
-    "1": {
-     "pieces": 219,
-     "cer": 6.25,
-     "wer": 19.28
-    },
-    "2": {
-     "pieces": 195,
-     "cer": 12.78,
-     "wer": 29.88
-    },
-    "3": {
-     "pieces": 41,
-     "cer": 16.06,
-     "wer": 30.6
+  "general_speech": {
+   "description": "일반 한국어 음성. 학습 중 검증에도 쓴 조각",
+   "pieces": 75,
+   "speakers": 45,
+   "beam5": {
+    "all": {
+     "original": {
+      "cer": 8.53,
+      "wer": 32.73
+     },
+     "finetuned": {
+      "cer": 6.88,
+      "wer": 25.33
+     },
+     "change": {
+      "cer": -1.65,
+      "cer_95": [
+       -3.46,
+       -0.12
+      ],
+      "wer": -7.39,
+      "wer_95": [
+       -11.97,
+       -2.91
+      ]
+     }
+    }
+   },
+   "greedy": {
+    "all": {
+     "original": {
+      "cer": 9.33,
+      "wer": 33.7
+     },
+     "finetuned": {
+      "cer": 8.09,
+      "wer": 26.55
+     },
+     "change": {
+      "cer": -1.25,
+      "cer_95": [
+       -3.18,
+       0.74
+      ],
+      "wer": -7.15,
+      "wer_95": [
+       -11.38,
+       -3.1
+      ]
+     }
     }
    }
   }
