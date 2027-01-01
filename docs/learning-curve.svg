@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, sans-serif" font-size="12" fill="#666666" role="img" aria-label="학습 스텝별 글자 오류율">
+<rect width="760" height="400" fill="#ffffff"/>
+<text x="16" y="26" font-size="15" font-weight="600" fill="#191919">학습 스텝별 글자 오류율 (frozen, 빔 없음)</text>
+<text x="16" y="46">CER %, 낮을수록 좋음. 학습한 가중치를 섞지 않고 잰 값</text>
+<line x1="52" x2="590" y1="352.0" y2="352.0" stroke="#e6e6e6"/><text x="44" y="356.0" text-anchor="end">0</text>
+<line x1="52" x2="590" y1="256.0" y2="256.0" stroke="#e6e6e6"/><text x="44" y="260.0" text-anchor="end">10</text>
+<line x1="52" x2="590" y1="160.0" y2="160.0" stroke="#e6e6e6"/><text x="44" y="164.0" text-anchor="end">20</text>
+<line x1="52" x2="590" y1="64.0" y2="64.0" stroke="#e6e6e6"/><text x="44" y="68.0" text-anchor="end">30</text>
+<text x="52.0" y="372" text-anchor="middle">0</text>
+<text x="186.5" y="372" text-anchor="middle">600</text>
+<text x="321.0" y="372" text-anchor="middle">1,200</text>
+<text x="455.5" y="372" text-anchor="middle">1,800</text>
+<text x="590.0" y="372" text-anchor="middle">2,400</text>
+<text x="321.0" y="392" text-anchor="middle">스텝</text>
+<polyline points="52.0,74.3 119.2,122.9 186.5,125.5 253.8,129.9 321.0,128.5 388.2,138.5 455.5,139.7 522.8,140.8 590.0,140.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="52.0" cy="74.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="119.2" cy="122.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="186.5" cy="125.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="253.8" cy="129.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="321.0" cy="128.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="388.2" cy="138.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="455.5" cy="139.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="522.8" cy="140.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="140.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="58.0" y="65.3">28.9</text>
+<text x="602.0" y="138.9" fill="#191919">dev2 (대본 02-04)</text><text x="602.0" y="153.9">22.0</text>
+<polyline points="52.0,165.4 119.2,196.7 186.5,202.2 253.8,209.0 321.0,209.6 388.2,215.1 455.5,215.7 522.8,215.3 590.0,215.9" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="52.0" cy="165.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="119.2" cy="196.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="186.5" cy="202.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="253.8" cy="209.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="321.0" cy="209.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="388.2" cy="215.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="455.5" cy="215.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="522.8" cy="215.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="215.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="58.0" y="156.4">19.4</text>
+<text x="602.0" y="213.9" fill="#191919">dev (대본 04)</text><text x="602.0" y="228.9">14.2</text>
+<polyline points="52.0,262.0 119.2,267.0 186.5,273.2 253.8,267.4 321.0,270.9 388.2,273.6 455.5,276.7 522.8,273.2 590.0,275.2" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="52.0" cy="262.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="119.2" cy="267.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="186.5" cy="273.2" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="253.8" cy="267.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="321.0" cy="270.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="388.2" cy="273.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="455.5" cy="276.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="522.8" cy="273.2" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="275.2" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="58.0" y="253.0">9.4</text>
+<text x="602.0" y="273.2" fill="#191919">일반 음성</text><text x="602.0" y="288.2">8.0</text>
+</svg>
