@@ -39,5 +39,5 @@
 **쓰임**
 
 - 앱 형식(int8)으로 바꾸면서 처음 보는 문장의 CER이 11.05%에서 11.90%로 0.85%p 나빠졌다. 예상보다 컸다. int8 때문인지, 음성 특징이나 여백을 다르게 처리하기 때문인지 나눠 재지 않았다.
-- [공개한 모델](https://github.com/skt-dorandoran/frontend/releases/tag/model-dysarthria-whisper-small-v1)은 앱에 들어갔지만 실제 휴대폰에서 정확도와 속도를 확인하지 않았다.
+- [공개한 모델](https://github.com/skt-dorandoran/frontend/releases/tag/model-dysarthria-whisper-small-v1)은 앱에 들어갔다. 갤럭시 S23 울트라에서 6.9초 녹음에 1.07초, 9.4초 녹음에 1.39초가 걸렸다. 두 번뿐이라 참고값이고, 휴대폰에서의 정확도는 재지 않았다.
 - 의료용이 아니다. 진단, 장애 정도 판정, 치료 판단이나 긴급 신고에 이 결과만 믿고 쓰면 안 된다.
